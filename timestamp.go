@@ -126,7 +126,7 @@ func (ts *Timestamp) Scan(src any) error {
 
 	case uint64:
 		if src > math.MaxInt64 {
-			return errors.New("invalid uint64 source: must not exceed the int64 range")
+			return errors.New("invalid uint64 source: must not exceed int64 range")
 		}
 
 		ts.setTime(time.Unix(int64(src), 0))

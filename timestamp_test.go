@@ -353,7 +353,7 @@ func TestTimestamp_Scan(t *testing.T) {
 			{
 				"uint64: exceeds int64 range",
 				uint64(math.MaxInt64) + 1,
-				"invalid uint64 source: must not exceed the int64 range",
+				"invalid uint64 source: must not exceed int64 range",
 			},
 			{
 				"bytes: empty",
