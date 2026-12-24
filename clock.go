@@ -4,16 +4,15 @@ import (
 	"time"
 )
 
-var (
-	_ Clock = &clock{}
-	_ Clock = &MockClock{}
-)
-
 // Clock represents a time source.
 type Clock interface {
 	// Now returns a Timestamp representing the current time.
 	Now() Timestamp
 }
+
+var (
+	_ Clock = &clock{}
+)
 
 type clock struct{}
 
@@ -25,6 +24,10 @@ func NewClock() Clock {
 func (clk *clock) Now() Timestamp {
 	return NewTimestamp(time.Now())
 }
+
+var (
+	_ Clock = &MockClock{}
+)
 
 // MockClock represents a controllable, fixed-time source for testing.
 type MockClock struct {
